@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dropdown Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        select { width: 300px; padding: 10px; margin: 10px 0; display: block; }
+        .result { background: #f0f0f0; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Tamil Nadu Dropdown Test</h1>
+    
+    <label>State:</label>
+    <select id="state" onchange="loadDistricts()">
+        <option value="">Select State</option>
+    </select>
+    
+    <label>District:</label>
+    <select id="district" onchange="loadTalukas()">
+        <option value="">Select District</option>
+    </select>
+    
+    <label>Taluka:</label>
+    <select id="taluka" onchange="loadCities()">
+        <option value="">Select Taluka</option>
+    </select>
+    
+    <label>City:</label>
+    <select id="city">
+        <option value="">Select City</option>
+    </select>
+    
+    <div class="result" id="result"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        
+        // Load States on page load
+        async function loadStates() {
+            try {
+                const response = await fetch(`${API_BASE}/getStates`);
+                const result = await response.json();
+                console.log('States:', result);
+                
+                const select = document.getElementById('state');
+                result.data.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state._id;
+                    option.textContent = state.name;
+                    select.appendChild(option);
+                });
+                
+                document.getElementById('result').innerHTML = `✅ Loaded ${result.data.length} states`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `❌ Error: ${error.message}`;
+                console.error('Error loading states:', error);
+            }
+        }
+        
+        async function loadDistricts() {
+            const stateId = document.getElementById('state').value;
+            if (!stateId) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/getDistricts?state=${stateId}`);
+                const result = await response.json();
+                console.log('Districts:', result);
+                
+                const select = document.getElementById('district');
+                select.innerHTML = '<option value="">Select District</option>';
+                
+                result.data.forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district._id;
+                    option.textContent = district.district;
+                    select.appendChild(option);
+                });
+                
+                document.getElementById('result').innerHTML = `✅ Loaded ${result.data.length} districts`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `❌ Error: ${error.message}`;
+                console.error('Error loading districts:', error);
+            }
+        }
+        
+        async function loadTalukas() {
+            const districtId = document.getElementById('district').value;
+            if (!districtId) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/getTalukas?district=${districtId}`);
+                const result = await response.json();
+                console.log('Talukas:', result);
+                
+                const select = document.getElementById('taluka');
+                select.innerHTML = '<option value="">Select Taluka</option>';
+                
+                result.data.forEach(taluka => {
+                    const option = document.createElement('option');
+                    option.value = taluka._id;
+                    option.textContent = taluka.taluka;
+                    select.appendChild(option);
+                });
+                
+                document.getElementById('result').innerHTML = `✅ Loaded ${result.data.length} talukas`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `❌ Error: ${error.message}`;
+                console.error('Error loading talukas:', error);
+            }
+        }
+        
+        async function loadCities() {
+            const talukaId = document.getElementById('taluka').value;
+            if (!talukaId) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/getCities?taluka=${talukaId}`);
+                const result = await response.json();
+                console.log('Cities:', result);
+                
+                const select = document.getElementById('city');
+                select.innerHTML = '<option value="">Select City</option>';
+                
+                result.data.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city._id;
+                    option.textContent = `${city.city} (${city.cityType})`;
+                    select.appendChild(option);
+                });
+                
+                document.getElementById('result').innerHTML = `✅ Loaded ${result.data.length} cities`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `❌ Error: ${error.message}`;
+                console.error('Error loading cities:', error);
+            }
+        }
+        
+        // Load states when page loads
+        loadStates();
+    </script>
+</body>
+</html>

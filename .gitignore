@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python Virtual Environments
+venv/
+.venv/
+env/
+.env/
+sih25_vir/
+**/venv/
+**/.venv/
+**/env/
+**/.env/
+
+# Python cache / compilation files
+__pycache__/
+*.pyc
+**/*.pyc
+.ipynb_checkpoints/
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment Variables & secrets (protect credentials)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+**/*.env
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Databases & local logs
+*.sqlite3
+*.log
+db.sqlite3
+*.pkl
+migrations/
+mongo_drf_test_pro/
